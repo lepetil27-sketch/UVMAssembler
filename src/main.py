@@ -7,6 +7,7 @@ from src.assembler import (
     parse_csv,
     format_instruction,
 )
+from src.encoder import encode_program
 
 
 def main() -> int:
@@ -24,7 +25,17 @@ def main() -> int:
     if args.test:
         _print_intermediate(instructions)
 
-    print(f"Команд: {len(instructions)}")
+    machine_code = encode_program(instructions)
+
+    with open(args.output, "wb") as f:
+        f.write(machine_code)
+
+    print(f"Размер: {len(machine_code)} "
+          f"байт")
+
+    if args.test:
+        _print_machine_code(machine_code)
+
     return 0
 
 
@@ -37,6 +48,18 @@ def _print_intermediate(instructions
         print(f"  {i}: "
               f"{format_instruction(inst)}")
     print("===============================")
+
+
+def _print_machine_code(code: bytes
+                        ) -> None:
+    """Выводит машинный код в байтовом
+    формате."""
+    print("=== Машинный код ===")
+    hex_str = ", ".join(
+        f"0x{b:02X}" for b in code
+    )
+    print(hex_str)
+    print("====================")
 
 
 if __name__ == "__main__":

@@ -75,6 +75,35 @@ class TestFormat(unittest.TestCase):
             result, "LOAD_CONST(192, 7)"
         )
 
+from src.encoder import encode_program
+
+
+EXPECTED_BYTES = (
+    b"\x09\x0C\x07\x00\x00"
+    b"\xC4\x2E\x00\x80\x00"
+    b"\xD8\x03\x00\x00\x00"
+    b"\xBF\x98\x03\x00\x00"
+)
+
+
+class TestEncoder(unittest.TestCase):
+    """Тесты кодирования."""
+
+    def test_all_instructions(self):
+        """Проверка всех тестовых команд."""
+        insts = [
+            Instruction("LOAD_CONST",
+                        [192, 7]),
+            Instruction("LOAD_MEM",
+                        [748, 1]),
+            Instruction("STORE_MEM",
+                        [5, 7]),
+            Instruction("SHR",
+                        [3, 1, 230]),
+        ]
+        code = encode_program(insts)
+        self.assertEqual(code, EXPECTED_BYTES)
+        self.assertEqual(len(code), 20)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,5 @@
+opcode,arg1,arg2,arg3
+LOAD_CONST,192,7,
+LOAD_MEM,748,1,
+STORE_MEM,5,7,
+SHR,3,1,230
